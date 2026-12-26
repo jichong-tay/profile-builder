@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import matter from "gray-matter";
 import { Buffer } from "buffer";
+import WebResume from "./WebResume.jsx";
 
 if (typeof globalThis.Buffer === "undefined") {
   globalThis.Buffer = Buffer;
@@ -44,6 +45,7 @@ const normalizeResume = (data = {}) => {
     id: `${item.company || "exp"}-${idx}`,
     role: item.role || "",
     company: item.company || "",
+    sector: item.sector || "",
     start: item.start || "",
     end: item.end || "",
     details: normalizeList(item.details || item.bullets || []),
@@ -170,6 +172,9 @@ const normalizeResume = (data = {}) => {
     website: data.website || "",
     github: data.github || "",
     summary: summaryText,
+    headline: data.headline || "",
+    intro: data.intro || "",
+    highlights: normalizeList(data.highlights),
     webLinks,
     pdfLinks,
     skillCategories,
@@ -181,249 +186,15 @@ const normalizeResume = (data = {}) => {
   };
 };
 
-const ContactLine = ({ resume }) => {
-  const items = [];
-
-  if (resume.location) {
-    items.push({ type: "location", value: resume.location, link: null });
-  }
-  if (resume.email) {
-    items.push({
-      type: "email",
-      value: resume.email,
-      link: `mailto:${resume.email}`,
-    });
-  }
-  if (resume.phone) {
-    // Format phone for WhatsApp (remove spaces, +, and hyphens)
-    const whatsappNumber = resume.phone.replace(/[\s+\-()]/g, "");
-    items.push({
-      type: "phone",
-      value: resume.phone,
-      link: `https://wa.me/${whatsappNumber}`,
-    });
-  }
-
-  return (
-    <div className="contact">
-      {items.map((item, idx) =>
-        item.link ? (
-          <a
-            key={`contact-${idx}`}
-            href={item.link}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>{item.value}</span>
-          </a>
-        ) : (
-          <span key={`contact-${idx}`}>{item.value}</span>
-        )
-      )}
-    </div>
-  );
-};
-
 const ContactLinePdf = ({ resume }) => {
   const items = [resume.location, resume.email, resume.phone].filter(Boolean);
   return <p className="contact-pdf">{items.join(" | ")}</p>;
 };
 
-const LinksLine = ({ links }) =>
-  links && links.length ? (
-    <div className="chip-row">
-      {links.map((link) => (
-        <a
-          key={link.id}
-          className="link-pill"
-          href={link.url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {link.label || link.url}
-        </a>
-      ))}
-    </div>
-  ) : null;
-
-const WebResume = ({ resume }) => (
-  <div className="resume-container">
-    {/* Hero Section */}
-    <section className="hero-section">
-      <div className="hero-content">
-        <img src="/profile.png" alt={resume.name} className="profile-image" />
-        <div className="hero-text">
-          <h1>{resume.name || "Your name"}</h1>
-          <p className="title-text">{resume.title || "Your title"}</p>
-          <ContactLine resume={resume} />
-          <LinksLine links={resume.webLinks} />
-          <button className="download-btn" onClick={() => window.print()}>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Download Resume
-          </button>
-        </div>
-      </div>
-    </section>
-
-    {/* Summary Section */}
-    <section className="section summary-section">
-      <h2 className="section-title">About</h2>
-      <p className="section-text">
-        {resume.summary || "Add a short summary in resume.md"}
-      </p>
-    </section>
-
-    {/* Skills Section */}
-    {resume.skillCategories && resume.skillCategories.length > 0 && (
-      <section className="section skills-section">
-        <h2 className="section-title">Skills & Knowledge</h2>
-        {resume.skillCategories.map((category, catIdx) => (
-          <div className="skill-category" key={`cat-${catIdx}`}>
-            <h3 className="skill-category-title">{category.name}</h3>
-            <div className="skills-grid">
-              {category.skills.map((skill, idx) => (
-                <span className="skill-tag" key={`skill-${catIdx}-${idx}`}>
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-    )}
-
-    {/* Experience Section */}
-    {resume.experience && resume.experience.length > 0 && (
-      <section className="section experience-section">
-        <h2 className="section-title">Experience</h2>
-        <div className="timeline">
-          {resume.experience.map((exp) => (
-            <div className="timeline-item" key={exp.id}>
-              <div className="timeline-marker"></div>
-              <div className="timeline-content">
-                <div className="experience-header">
-                  <h3>{exp.role || "Role"}</h3>
-                  <span className="company-badge">
-                    {exp.company || "Company"}
-                  </span>
-                </div>
-                <div className="experience-meta">
-                  {(exp.start || exp.end) && (
-                    <span>
-                      {[exp.start, exp.end].filter(Boolean).join(" → ")}
-                    </span>
-                  )}
-                </div>
-                {exp.details && exp.details.length > 0 && (
-                  <ul className="experience-details">
-                    {exp.details.map((line, idx) => (
-                      <li key={idx}>{line}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {/* Projects Section */}
-    {resume.projects && resume.projects.length > 0 && (
-      <section className="section projects-section">
-        <h2 className="section-title">Projects</h2>
-        <div className="projects-grid">
-          {resume.projects.map((proj) => (
-            <div className="project-card" key={proj.id}>
-              <h3>
-                {proj.name || "Project"}
-                {proj.link && (
-                  <a
-                    href={proj.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-link"
-                  >
-                    ↗
-                  </a>
-                )}
-              </h3>
-              <p>{proj.summary || "Project summary"}</p>
-              {proj.subProjects && proj.subProjects.length > 0 && (
-                <ul className="project-sub-list">
-                  {proj.subProjects.map((subProj, idx) => (
-                    <li key={idx}>{subProj}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {/* Education Section */}
-    {resume.education && resume.education.length > 0 && (
-      <section className="section education-section">
-        <h2 className="section-title">Education</h2>
-        <div className="education-list">
-          {resume.education.map((edu) => (
-            <div className="education-item" key={edu.id}>
-              <h3>{edu.degree || "Program"}</h3>
-              <p className="school-name">{edu.school || "School"}</p>
-              <div className="education-meta">
-                {(edu.start || edu.end) && (
-                  <span>
-                    {[edu.start, edu.end].filter(Boolean).join(" – ")}
-                  </span>
-                )}
-              </div>
-              {edu.details && (
-                <p className="education-details">{edu.details}</p>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {/* Certifications Section */}
-    {resume.certifications && resume.certifications.length > 0 && (
-      <section className="section certifications-section">
-        <h2 className="section-title">Certifications</h2>
-        <ul className="certifications-list">
-          {resume.certifications.map((cert, idx) => (
-            <li key={idx}>{cert}</li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    {/* Languages Section */}
-    {resume.languages && (
-      <section className="section languages-section">
-        <h2 className="section-title">Languages</h2>
-        <p className="section-text">{resume.languages}</p>
-      </section>
-    )}
-  </div>
-);
-
 const PdfResume = ({ resume }) => (
   <div className="pdf-sheet resume-shell">
     <div className="header pdf-header">
-      <img src="/profile.png" alt={resume.name} className="profile-image-pdf" />
+      <img src="/profile.jpg" alt={resume.name} className="profile-image-pdf" />
       <div className="name-block">
         <h1>{resume.name || "Your name"}</h1>
         <p className="pdf-title">{resume.title || "Your title"}</p>
