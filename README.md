@@ -17,6 +17,7 @@ Markdown-driven resume builder with two layouts: a web-friendly view for recruit
    - `experience`: list of `{ role, company, start, end, details[] }`
    - `projects`: list of `{ name, link, summary }`
    - `education`: list of `{ school, degree, start, end, details }`
+   - Web page only: `headline`, `intro`, `highlights` (list of `{ figure, text }`), and `sector` on each experience, which sets its bar colour in the career chart
 3) Save the file, refresh the app (or click “Reload resume.md”)
 4) Switch between Web view and PDF view in the UI. Printing always uses the PDF layout; use browser print → “Save as PDF.”
 

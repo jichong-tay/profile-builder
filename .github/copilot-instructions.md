@@ -4,7 +4,7 @@
 
 This is a single-page React app built with Vite that transforms a Markdown file (`public/resume.md`) into an interactive resume with two distinct layouts:
 
-- **Web view**: Modern dark-themed layout with timeline-based experience section, card-based projects, gradient hero section, and interactive hover effects
+- **Web view**: Black page that opens with a career chart (one bar per job, tap to jump to its details), followed by key figures and full-width sections
 - **PDF view**: Single-column, print-optimized layout with clean typography and proper page margins (activated on browser print)
 
 The entire resume data lives in `public/resume.md` as YAML frontmatter. The app:
@@ -17,9 +17,10 @@ The entire resume data lives in `public/resume.md` as YAML frontmatter. The app:
 
 ## Key Files
 
-- **`src/App.jsx`**: Single-file app containing all logic, data parsing, and both resume layouts
+- **`src/App.jsx`**: Data loading, parsing and the PDF layout
+- **`src/WebResume.jsx`**: The web layout, including the career chart
 - **`public/resume.md`**: Content source with YAML frontmatter structure (name, title, location, email, phone, linkedin, github, summary, professional experiences, skills and knowledge, online certification, projects, education, languages)
-- **`public/profile.png`**: Profile photo displayed in both web and PDF views
+- **`public/profile.jpg`**: Profile photo displayed in both web and PDF views
 - **`src/index.css`**: Complete styling including print media queries that force PDF layout on print
 - **`src/main.jsx`**: React entry point
 - **`index.html`**: HTML template
@@ -47,10 +48,11 @@ The entire resume data lives in `public/resume.md` as YAML frontmatter. The app:
 The `normalizeResume()` function expects these frontmatter fields in `public/resume.md`:
 
 - **Basics**: `name`, `title`, `location`, `email`, `phone`, `linkedin`, `github`
+- **`headline`**, **`intro`**, **`highlights`** (`{ figure, text }[]`): Web page only
 - **`summary`**: Array of strings (converted to single paragraph) or string
-- **`professional experiences`**: Array of `{ role, company, start, end, details[] }` (or `bullets[]`)
+- **`professional experiences`**: Array of `{ role, company, sector, start, end, details[] }` (or `bullets[]`)
 - **`skills and knowledge`**: Object with categories as keys, each containing array of skills (flattened to single array)
-- **`online cerfification`**: Array of strings (certification names)
+- **`online certification`**: Array of strings (certification names)
 - **`projects`**: Array of `{ name, summary, project-name[] }` (project-name merged into summary if present)
 - **`education`**: Array of `{ school, name, start, end }` (name maps to degree)
 - **`languages`**: String describing language proficiency
@@ -67,12 +69,10 @@ All fields are optional; missing data shows placeholder text in the UI. Links ar
 
 **Helper Components:**
 
-- **`ContactLine`**: Renders contact info (location, email, phone) with conditional links for web view
-  - Location: plain text with pin emoji (📍)
-  - Email: `mailto:` link
-  - Phone: WhatsApp link (`https://wa.me/` format)
+- **`CareerChart`**: Bars drawn from each job's `start` and `end` (`MM/YYYY`; anything else means today), coloured by `sector`
+- **`Job`**: First detail shown, the rest folded in a `<details>`
+- **`Actions`**: Download, email and profile links
 - **`ContactLinePdf`**: Simplified contact line for PDF (pipe-separated plain text)
-- **`LinksLine`**: Renders social/professional links (LinkedIn, GitHub) as styled pills
 
 **Key Helper Functions:**
 
@@ -82,7 +82,7 @@ All fields are optional; missing data shows placeholder text in the UI. Links ar
 ## Static Assets
 
 - **`public/resume.md`**: Fetched at runtime via `fetch()` - allows content updates without rebuilding
-- **`public/profile.png`**: Referenced as `/profile.png` in both web and PDF views
+- **`public/profile.jpg`**: Referenced as `/profile.jpg` in both web and PDF views
 - Files in `public/` are served at root path and copied as-is to build output (Vite standard practice)
 
 ## Styling Patterns
@@ -90,24 +90,10 @@ All fields are optional; missing data shows placeholder text in the UI. Links ar
 **CSS Architecture:**
 
 - **Design tokens**: CSS custom properties (`:root` variables) for colors, spacing, shadows, and typography
-- **Dark theme**: Primary color scheme with cyan accent (`#00d4ff`) and purple secondary (`#7c3aed`)
-- **Typography**: Space Grotesk for headings, Inter for body text
-- **Responsive**: Mobile-first approach with `@media (max-width: 768px)` breakpoint
-- **Print styles**: Dedicated `@media print` rules with `@page` margin control
-
-**Key Styling Classes:**
-
-- `.resume-container`: Main content wrapper (max-width 900px, centered)
-- `.hero-section`: Landing section with profile image and name (60vh min-height)
-- `.timeline`: Experience section with vertical line and dot markers
-- `.project-card`, `.skill-tag`, `.link-pill`: Interactive cards with hover effects
-- `.pdf-sheet`: Print layout container with A4 sizing and proper margins
-
-**Contact Styling Patterns:**
-
-- Location (first item): Transparent background, muted color, pin emoji prefix, full-width (own line)
-- Email/Phone: Card-style with subtle background, border, hover effects
-- Links are wrapped in `<a>` tags with smooth transitions
+- **Dark theme**: Black ground, dark grey panels, teal (`--teal`) and rose (`--rose`) accents
+- **Typography**: Libre Franklin, loaded in `index.html`
+- **Responsive**: Fluid sizes, with two-column jobs from 800px
+- **Print styles**: `.pdf-sheet` rules and `@media print`, independent of the web theme
 
 ## Development Workflow
 
