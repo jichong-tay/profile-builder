@@ -162,7 +162,7 @@ projects:
     - Invoice Processing Automation: Extracted invoice data from PDFs and consolidated reports, cutting manual processing time by 80%.
     - Statement & Payment Processing: Automated user statement generation and bank payment uploads, improving accuracy and efficiency.
     - Reporting Automation: Developed solutions to merge data from multiple sources, reducing reporting time and human error by 80%.
-    - Payment Processing Automation: Built an RPA workflow to process 100,000+ payment entries in a legacy system, reducing manual effort by 500%.
+    - Payment Processing Automation: Built an RPA workflow to process 100,000+ payment entries in a legacy system, reducing manual effort by 80%.
 education:
   - school: Ngee Ann Polytechnic
     name: PowerUp! SG Tech Traineeship - Software Engineering (Go)
