@@ -24,7 +24,7 @@ Hello! I'm Jichong, a data analyst and software engineer based in Singapore. I c
 - Software Engineer (Traineeship) at foodpanda (2023 - 2024)
 - Business Manager at Zeta Labs (2022 - 2023)
 - Business Analyst and Manager, Operations & Business Analytics at Best Electricity Supply (2015 - 2022)
-- Billing and Settlement Executive / Customer Operations Officer at Geneco Singapore (2013 - 2015)
+- Billing and Settlement Executive / Customer Operations Officer at Geneco Singapore (2012 - 2015)
 
 ## 🛠️ Tech Stack
 

@@ -10,9 +10,22 @@ website: https://jichong-tay.github.io
 summary:
   - Adaptable data professional with experience across data science, analytics engineering, and workflow automation, currently supporting the Data Science & Advanced Analytics team at Bank of Singapore. Skilled in Python, Pandas, DuckDB, Streamlit, Prefect, and automated testing with pytest, I design data workflows, build proof-of-concept analytical applications, and streamline operational processes through automation. With a strong foundation in software engineering gained from Foodpanda’s PowerUp! SG Traineeship Program under IMDA’s TeSA initiative, I bring a unique blend of technical capability, business understanding, and continuous-learning mindset. I am dedicated to delivering data-driven insights, enhancing digitalization, and applying AI-enabled solutions to improve decision-making and operational efficiency.
 
+# Web page only (not in the PDF): opening headline, intro and key figures
+headline: From electricity billing to bank analytics
+intro: I now build data workflows and automation for the Data Science & Advanced Analytics team at Bank of Singapore.
+highlights:
+  - figure: 100,000+
+    text: payment entries processed by a robotic workflow in a legacy system
+  - figure: 80%
+    text: less manual time spent processing invoices, by extracting data from PDFs
+  - figure: 50+
+    text: employees trained in business analytics and IT systems
+
+# "sector" colours the job's bar in the career chart (web page only)
 professional experiences:
   - role: Data Analyst, Data Science & Advanced Analytics
-    company: Bank of Singapore 
+    company: Bank of Singapore
+    sector: Technology and data
     start: 04/2025
     end: Current
     details:
@@ -24,6 +37,7 @@ professional experiences:
     - Collaborate with data scientists, business analysts, and operations teams to translate requirements into practical, maintainable solutions.
   - role: Business Analyst and Associate Project Manager
     company: Xtremax
+    sector: Technology and data
     start: 09/2024
     end: 03/2025
     details:
@@ -32,6 +46,7 @@ professional experiences:
       - Managed ongoing communication through Jira, Microsoft Teams, and email, providing regular project updates and managing risks, ensuring stakeholders remained informed and aligned, and facilitating the timely delivery of projects.
   - role: Data Analyst
     company: Tata Consultancy Services
+    sector: Technology and data
     start: 05/2024
     end: 08/2024
     details:
@@ -41,20 +56,23 @@ professional experiences:
       - Applied Python, SQL, dbt and Tableau for data transformation, analysis, visualization, and building data-driven solutions.
   - role: Software Engineer
     company: foodpanda
+    sector: Technology and data
     start: 10/2023
     end: 03/2024
     details:
       - Participated in a comprehensive training program combining classroom instruction and hands-on experience, jointly organized by foodpanda, Ngee Ann Polytechnic, and IMDA, to develop technical skills and industry-specific knowledge essential for the role of Software Engineer at foodpanda.
   - role: Business Manager
     company: Zeta Labs
+    sector: Technology and data
     start: 11/2022
     end: 06/2023
     details:
-      - Managed an offshore development team across Vietnam and the Philippines, overseeing project timelines, maintaining code quality, and ensuring smooth collaboration across timezone.
+      - Managed an offshore development team across Vietnam and the Philippines, overseeing project timelines, maintaining code quality, and ensuring smooth collaboration across time zones.
       - Implemented streamlined communication channels and agile methodologies to enhance team efficiency and deliver high-quality software solutions.
       - Cease operations in June 2023.
   - role: Business Analyst and Manager (Operations and Business Analytics)
     company: Best Electricity Supply
+    sector: Electricity retail
     start: 10/2015
     end: 08/2022
     details:
@@ -68,6 +86,7 @@ professional experiences:
       - Implemented data privacy measures, ensuring full compliance with PDPA regulations, positioning Best Electricity Supply as a trusted industry player in data protection, and reducing data breach risks.
   - role: Billing and Settlement Executive and Customer Operations Officer
     company: Geneco Singapore
+    sector: Electricity retail
     start: 05/2012
     end: 10/2015
     details:
@@ -82,7 +101,7 @@ skills and knowledge:
     - Python
     - Streamlit
     - Prefect
-    - Duckdb
+    - DuckDB
     - SQL
     - Golang
     - Ruby
@@ -92,17 +111,17 @@ skills and knowledge:
     - React
     - Docker
     - Git
-    - PostgresSQL
+    - PostgreSQL
     - MySQL
     - GraphQL
     - REST API
     - Postman
-  Microsft 365:
+  Microsoft 365:
     - Outlook
     - OneDrive
     - Word
     - PowerPoint
-    - Sharepoint
+    - SharePoint
     - Teams
     - Power Apps
     - Expert Excel
@@ -111,7 +130,7 @@ skills and knowledge:
     - Power Automate
   Business Analysis:
     - BRD/FRD
-    - Requirement Specifiction
+    - Requirement Specification
     - User Stories
     - Use Cases
     - Process Mapping
@@ -126,7 +145,7 @@ skills and knowledge:
     - Slack
     - Agile Methodology
     - Wireshark
-online cerfification:
+online certification:
   - Machine Learning For Humans (Ngee Ann Polytechnic)
   - Learn How To Code Google's Go (golang) Programming Language (Udemy)
   - The Complete Python Bootcamp From Zero to Hero in Python (Udemy)
@@ -138,12 +157,12 @@ projects:
   - name: Best Electricity ERP System
     summary: Led the successful implementation of the Best Electricity ERP System, integrating seamlessly with SP Group's EBT system. This initiative automated critical workflows, enhanced data accuracy, and improved cross-departmental collaboration, resulting in streamlined processes and increased operational efficiency. The integration with SP Group's EBT system ensured compliance with regulatory requirements, reduced operational bottlenecks, and enhanced billing accuracy, supporting business scalability and enhancing the customer experience in the competitive electricity retail sector.
   - name: Business Process Automation & Optimization
-    summary: Designed and implemented multiple automation solutions using readily available tools such as Excel, VBA, Power Query, Power Automate, and UiPath. These solutions led to improve operational efficiency by reducing manual effort, minimizing errors, and streamlining financial and reporting processes.
+    summary: Designed and implemented multiple automation solutions using readily available tools such as Excel, VBA, Power Query, Power Automate, and UiPath. These solutions improved operational efficiency by reducing manual effort, minimizing errors, and streamlining financial and reporting processes.
     project-name:
     - Invoice Processing Automation: Extracted invoice data from PDFs and consolidated reports, cutting manual processing time by 80%.
     - Statement & Payment Processing: Automated user statement generation and bank payment uploads, improving accuracy and efficiency.
     - Reporting Automation: Developed solutions to merge data from multiple sources, reducing reporting time and human error by 80%.
-    - Payment Processing Automation: Built an RPA workflow to process 100,000+ payment entries in a legacy system, reducing manual effort by 500%.
+    - Payment Processing Automation: Built an RPA workflow to process 100,000+ payment entries in a legacy system, reducing manual effort by 80%.
 education:
   - school: Ngee Ann Polytechnic
     name: PowerUp! SG Tech Traineeship - Software Engineering (Go)
